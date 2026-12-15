@@ -1,10 +1,24 @@
-##Spring Configuration
 server:
   port: 8080
 spring:
   application:
-    name: PlazoletaMensajeria
+    name: "PlazoletaMensajeria"
   devtools:
     add-properties: false
   profiles:
-    include:
+    include: null
+springdoc:
+  swagger-ui.path: "/v3/swagger-ui.html"
+  api-docs.path: "/v3/api-docs"
+  show-actuator: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"

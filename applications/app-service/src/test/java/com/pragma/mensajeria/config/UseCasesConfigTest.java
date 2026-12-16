@@ -1,46 +1,22 @@
 package com.pragma.mensajeria.config;
 
+import com.pragma.mensajeria.model.sms.gateways.SmsSender;
+import com.pragma.mensajeria.usecase.sendsms.SendSmsUseCase;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class UseCasesConfigTest {
 
     @Test
-    void testUseCaseBeansExist() {
-        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(TestConfig.class)) {
-            String[] beanNames = context.getBeanDefinitionNames();
+    void shouldRegisterUseCases() {
+        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext()) {
+            context.registerBean(SmsSender.class, () -> sms -> { });
+            context.register(UseCasesConfig.class);
+            context.refresh();
 
-            boolean useCaseBeanFound = false;
-            for (String beanName : beanNames) {
-                if (beanName.endsWith("UseCase")) {
-                    useCaseBeanFound = true;
-                    break;
-                }
-            }
-
-            assertTrue(useCaseBeanFound, "No beans ending with 'Use Case' were found");
-        } catch (org.springframework.beans.factory.UnsatisfiedDependencyException e) {
-            assertTrue(true, "Unsatisfied dependencies are expected for UseCases resolving gateways");
-        }
-    }
-
-    @Configuration
-    @Import(UseCasesConfig.class)
-    static class TestConfig {
-
-        @Bean
-        public MyUseCase myUseCase() {
-            return new MyUseCase();
-        }
-    }
-
-    static class MyUseCase {
-        public String execute() {
-            return "MyUseCase Test";
+            assertNotNull(context.getBean(SendSmsUseCase.class));
         }
     }
 }

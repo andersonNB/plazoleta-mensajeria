@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8083
 spring:
   application:
     name: "PlazoletaMensajeria"
@@ -22,3 +22,11 @@ management:
         enabled: true
 cors:
   allowed-origins: "http://localhost:4200,http://localhost:8080"
+
+jwt:
+  secret: "${JWT_SECRET}"
+aws:
+  region: "${AWS_REGION:us-east-1}"
+  endpoint: "${AWS_ENDPOINT_URL:https://127.0.0.1:9297}"
+  sns:
+    topic-arn: "${SNS_TOPIC_ARN:arn:aws:sns:us-east-1:000000000000:pedido-listo}"

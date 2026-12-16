@@ -1,6 +1,6 @@
 package com.pragma.mensajeria.api;
 
-import co.com.bancolombia.api.config.CorsConfig;
+import com.pragma.mensajeria.api.config.CorsConfig;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -8,10 +8,13 @@ import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.Import;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
+// Contexto mínimo para probar SOLO la capa web (controller + advisor + filtros).
+// El scaffold lo generó con el paquete de ejemplo "co.com.bancolombia.api": se corrige al nuestro.
 @Configuration
 @EnableAutoConfiguration
 @EnableWebMvc
-@ComponentScan(basePackages = "co.com.bancolombia.api",
+@ComponentScan(basePackages = "com.pragma.mensajeria.api",
+        // CorsConfig necesita la propiedad cors.allowed-origins del yaml, que en este test no existe.
         excludeFilters = @ComponentScan.Filter(
                 type = FilterType.ASSIGNABLE_TYPE,
                 classes = CorsConfig.class

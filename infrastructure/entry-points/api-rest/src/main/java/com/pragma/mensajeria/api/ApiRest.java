@@ -1,31 +1,26 @@
 package com.pragma.mensajeria.api;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 
-/**
- * API Rest controller.
- * 
- * Example of how to declare and use a use case:
- * <pre>
- * private final MyUseCase useCase;
- * 
- * public String commandName() {
- *     return useCase.execute();
- * }
- * </pre>
- */
+import com.pragma.mensajeria.api.dto.SendSmsRequest;
+import com.pragma.mensajeria.usecase.sendsms.SendSmsUseCase;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+
+
 @RestController
 @RequestMapping(value = "/api", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 public class ApiRest {
 
+    private final SendSmsUseCase sendSmsUseCase;
 
-    @GetMapping(path = "/usecase/path")
-    public String commandName() {
-        return "Value from use case v1";
+
+    @PostMapping("/sms")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public void sendSms(@RequestBody SendSmsRequest request) {
+        sendSmsUseCase.execute(request.toDomain());
     }
+
 
 }
